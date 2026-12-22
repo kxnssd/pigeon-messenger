@@ -1,11 +1,30 @@
 services:
+  database:
+    image: postgres:15.20-alpine3.24
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    ports:
+      - "${POSTGRES_PORT-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 60s
+      retries: 5
+      start_period: 80s
+
   server:
     build: ./server
     restart: unless-stopped
     env_file:
       - ./server/.env
     ports:
-      - "8000:8000"
+      - "${SERVER_PORT-8000}:8000"
+    depends_on:
+      database:
+        condition: service_healthy
 
   web:
     build: ./web
@@ -14,3 +33,10 @@ services:
       - "3000:80"
     depends_on:
       - server
+  
+volumes:
+  db-data:
+
+networks:
+  postgresql-network:
+    driver: bridge
