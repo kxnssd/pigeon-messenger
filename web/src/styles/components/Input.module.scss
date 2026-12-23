@@ -1,0 +1,76 @@
+.input {
+    $borderSize: 2px;
+
+    &-wrapper {
+        position: relative;
+        width: 100%;
+        height: 55px;
+        color: var(--black);
+        overflow: hidden;
+    }
+
+    &-eye {
+        img {
+            width: 100%;
+            filter: none;
+            transition: 0.3s;
+        }
+
+        &:hover img {
+            filter: var(--accent-color-filter);
+        }
+
+        width: 100%;
+        height: 90%;
+        max-width: calc(55px - $borderSize);
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        position: absolute;
+        top: 50%;
+        right: $borderSize;
+        background: var(--white);
+        transform: translateY(-50%);
+        padding: 5px 15px 5px 5px;
+        box-sizing: border-box;
+        box-shadow: var(--white) -5px 0 6px;
+        border-radius: 0 100px 100px 0;
+        cursor: pointer;
+    }
+
+    &::placeholder {
+        position: absolute;
+        top: 50%;
+        font-size: 16px;
+        transform: translateY(-50%);
+        transition: 0.3s;
+    }
+
+    &:focus {
+        &::placeholder {
+            position: absolute;
+            top: 20%;
+            font-size: 14px;
+            transform: translateY(-50%);
+        }
+
+        border-color: rgb(var(--accent-color));
+    }
+
+    &:-webkit-autofill {
+        background-color: var(--white);
+        -webkit-box-shadow: 0 0 0px 1000px var(--white) inset;
+    }
+
+    width: 100%;
+    height: 55px;
+    font-size: 16px;
+    color: var(--black);
+    outline: none;
+    border: $borderSize solid var(--white);
+    padding: 0 70px 0 20px;
+    border-radius: 100px;
+    background-color: var(--white);
+    box-sizing: border-box;
+    transition: 0.3s;
+}

@@ -1,0 +1,18 @@
+.slide-up {
+    animation-name: slide-up-animation;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1);
+    animation-duration: 0.7s;
+    transform: translateY(200%);
+}
+
+@keyframes slide-up-animation {
+    0% {
+        transform: translateY(200%);
+    }
+
+    100% {
+        top: 50%;
+        transform: translateY(0);
+    }
+}

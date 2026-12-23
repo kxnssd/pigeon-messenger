@@ -1,0 +1,162 @@
+/* Nunito */
+/* ExtraLight (200) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-ExtraLight.ttf") format("truetype");
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-ExtraLightItalic.ttf") format("truetype");
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Light (300) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-LightItalic.ttf") format("truetype");
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Regular (400) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Medium (500) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-MediumItalic.ttf") format("truetype");
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* SemiBold (600) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-SemiBoldItalic.ttf") format("truetype");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Bold (700) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-BoldItalic.ttf") format("truetype");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* ExtraBold (800) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-ExtraBoldItalic.ttf") format("truetype");
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Black (900) */
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("./fonts/nunito/Nunito-BlackItalic.ttf") format("truetype");
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Styles */
+html {
+    --accent-color: 255, 141, 107;
+    --main-color: rgb(255 232 225);
+    --overlay-color: rgba(255, 193, 174, 0.5);
+    --white: #fff;
+    --black: #000;
+    --glass-background: rgba(var(--accent-color), 0.15);
+    --glass-border: rgba(var(--accent-color), 0.1);
+    --button-hover: rgb(220, 122, 92);
+    --accent-color-filter: invert(68%) sepia(5%) saturate(4079%)
+        hue-rotate(325deg) brightness(93%) contrast(118%);
+}
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    font-family: "Nunito", sans-serif;
+}
+
+input {
+    outline-color: rgb(var(--accent-color));
+}
