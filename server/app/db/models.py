@@ -1,16 +1,16 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, String, func
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
-
-from server.app.constants import (
+from app.constants import (
     BIO_MAX_LENGTH,
     DISPLAY_NAME_MAX_LENGTH,
+    EMAIL_MAX_LENGTH,
     USERNAME_MAX_LENGTH,
 )
-from server.app.db.session import Base
+from app.db.session import Base
+from sqlalchemy import DateTime, String, Text, func
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column
 
 
 class User(Base):
@@ -31,8 +31,17 @@ class User(Base):
         String(DISPLAY_NAME_MAX_LENGTH)
     )
 
-    bio: Mapped[str] = mapped_column(
+    bio: Mapped[str | None] = mapped_column(
         String(BIO_MAX_LENGTH)
+    )
+
+    email: Mapped[str] = mapped_column(
+        String(EMAIL_MAX_LENGTH),
+        unique=True
+    )
+
+    password_hash: Mapped[str] = mapped_column(
+        Text
     )
 
     created_at: Mapped[datetime] = mapped_column(

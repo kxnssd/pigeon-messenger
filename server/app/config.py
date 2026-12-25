@@ -10,17 +10,23 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
-    POSTGRES_DB: str = "default_db"
-    POSTGRES_USER: str = "default_user"
-    POSTGRES_PASSWORD: str = "default_password"
-    POSTGRES_HOST: str = "default_host"
-    POSTGRES_PORT: str = "5432"
+    POSTGRES_DB: str
+    POSTGRES_USER: str
+    POSTGRES_PASSWORD: str
+    POSTGRES_HOST: str
+    POSTGRES_PORT: int = 5432
+
+    JWT_PRIVATE_KEY: str
+    JWT_PUBLIC_KEY: str
+    JWT_ALGORITHM: str = "RS256"
+    JWT_EXPIRE_MINUTES: int = 5
+
     DB_ECHO: bool = False
 
     @property
     def db_url(self) -> str:
         return (
-            f"postgresql+psycopg2://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
 

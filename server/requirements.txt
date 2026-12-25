@@ -1,4 +1,6 @@
 fastapi[standard]
+pwdlib[argon2]
+sqlalchemy[asyncio]
+pyjwt[crypto]
 pydantic-settings==2.16.4
-SQLAlchemy==2.1.10
-psycopg2-binary==2.9.13
+asyncpg==0.32.0
