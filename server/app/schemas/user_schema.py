@@ -45,7 +45,6 @@ class UserCreate(BaseModel):
         max_length=PASSWORD_MAX_LENGTH
     )
 
-
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

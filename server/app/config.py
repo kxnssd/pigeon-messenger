@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     JWT_PUBLIC_KEY: str
     JWT_ALGORITHM: str = "RS256"
     JWT_EXPIRE_MINUTES: int = 5
+    JWT_REFRESH_EXPIRE_DAYS: int = 7
 
     DB_ECHO: bool = False
 

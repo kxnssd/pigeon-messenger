@@ -12,3 +12,4 @@ class TokenPayload(BaseModel):
     sub: UUID
     iat: datetime
     exp: datetime
+    refresh: bool
