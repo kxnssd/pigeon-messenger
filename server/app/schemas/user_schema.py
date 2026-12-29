@@ -45,6 +45,27 @@ class UserCreate(BaseModel):
         max_length=PASSWORD_MAX_LENGTH
     )
 
+class OAuthUserCreate(BaseModel):
+    username: str = Field(
+        min_length=USERNAME_MIN_LENGTH,
+        max_length=USERNAME_MAX_LENGTH,
+        pattern=r"^[a-zA-Z0-9_]+$"
+    )
+
+    display_name: str = Field(
+        min_length=DISPLAY_NAME_MIN_LENGTH,
+        max_length=DISPLAY_NAME_MAX_LENGTH
+    )
+
+    bio: str | None = Field(
+        default=None,
+        max_length=BIO_MAX_LENGTH
+    )
+
+    email: EmailStr = Field(
+        max_length=EMAIL_MAX_LENGTH
+    )
+
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

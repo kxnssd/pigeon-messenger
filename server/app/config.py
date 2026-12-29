@@ -22,6 +22,19 @@ class Settings(BaseSettings):
     JWT_EXPIRE_MINUTES: int = 5
     JWT_REFRESH_EXPIRE_DAYS: int = 7
 
+    ONBOARDING_SECRET_KEY: str
+    ONBOARDING_ALGORITHM: str = "HS256"
+    ONBOARDING_TOKEN_EXPIRE_MINUTES: int = 10
+
+    GOOGLE_CLIENT_ID: str
+    GOOGLE_CLIENT_SECRET: str
+    GOOGLE_REDIRECT_URI: str
+    GOOGLE_AUTH_ENDPOINT: str = "https://accounts.google.com/o/oauth2/v2/auth"
+    GOOGLE_TOKEN_ENDPOINT: str = "https://oauth2.googleapis.com/token"
+    GOOGLE_USERINFO_ENDPOINT: str = "https://www.googleapis.com/oauth2/v2/userinfo"
+
+    FRONTEND_URL: str
+
     DB_ECHO: bool = False
 
     @property

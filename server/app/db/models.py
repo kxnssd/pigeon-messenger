@@ -40,7 +40,7 @@ class User(Base):
         unique=True
     )
 
-    password_hash: Mapped[str] = mapped_column(
+    password_hash: Mapped[str | None] = mapped_column(
         Text
     )
 

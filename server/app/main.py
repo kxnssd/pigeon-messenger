@@ -16,5 +16,6 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 app = FastAPI(lifespan=lifespan)
+
 app.include_router(router=auth_router, prefix="/auth", tags=["auth"])
 app.include_router(router=user_router, prefix="/user", tags=["user"])
