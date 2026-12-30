@@ -152,7 +152,7 @@ async def complete_signup(
 
     payload = await verify_onboarding_token(onboarding_token)
     if await get_user_by_email(user_email=payload.email, session=session):
-        response.delete_cookie(key="onboarding_cookie", path="/auth")
+        response.delete_cookie(key="onboarding_token", path="/auth")
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="An account with this email already exists"
